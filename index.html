@@ -1928,6 +1928,86 @@ const CATEGORIES = [
 /* ===================== MODS OFICIAIS ===================== */
 const DEFAULT_MODS = [
     {
+        "id": 1795825000003,
+        "dl": 14,
+        "ok": 8,
+        "old": 0,
+        "at": 1795825000003,
+        "name": "SolDev More Weapons",
+        "game": "muck",
+        "cat": "Outros",
+        "ver": "v1.0.0",
+        "size": "7.1 MB",
+        "platform": "PC (Windows)",
+        "url": "./downloads/SolDev-More_Weapons-1.0.0.zip",
+        "fileName": "SolDev-More_Weapons-1.0.0.zip",
+        "fileExt": ".zip",
+        "img": "./img/SolDev-More_Weapons-1.0.0_icon.png",
+        "req": "Requer BepInExPack Muck",
+        "desc": "Mais armas! Este mod adiciona diversas armas com atributos e melhorias únicas, expandindo consideravelmente o arsenal do jogador.\n\nMuitas outras novidades estão planejadas para futuras atualizações, então fique ligado!\n\nNovos Itens (v1.0):\n• Gotas Presa de Âmbar (Obtido raramente ao minerar ou derrotar mobs especiais)\n• Armas elementais de fogo, raio e gelo com efeitos especiais de impacto.",
+        "featured": true
+    },
+    {
+        "id": 1795825000001,
+        "dl": 28,
+        "ok": 15,
+        "old": 0,
+        "at": 1795825000001,
+        "name": "MuckVehiclesMod",
+        "game": "muck",
+        "cat": "Veículos & Armas",
+        "ver": "v1.3.6",
+        "size": "198 KB",
+        "platform": "PC (Windows)",
+        "url": "./downloads/MuckVehiclesMod.zip",
+        "fileName": "MuckVehiclesMod.zip",
+        "fileExt": ".zip",
+        "img": "./img/muckvehicles_icon.png",
+        "req": "Requer BepInExPack Muck",
+        "desc": "### Ninja's Muck Vehicles Mod\n\nFinalmente, veículos operacionais chegaram ao Muck! Este mod adiciona novos transportes para você explorar o mapa muito mais rápido, fugir dos chefes ou lutar contra inimigos a partir de uma nova perspectiva.\n\n**Veículos Incluídos:**\n1. Carro Conversível / Esportivo anfíbio e blindado.\n2. Helicóptero de Ataque com metralhadora giratória e mísseis guiados.\n3. Caça a Jato Supersônico com modo VTOL.\n4. Tanque de Guerra com canhão explosivo.\n\n**Controles:**\n• Tecla [V] para abrir o menu da Fábrica / Bancada de Veículos.\n• Tecla [E] para entrar e sair dos veículos.\n• Tecla [F] para ligar os faróis noturnos.",
+        "featured": true
+    },
+    {
+        "id": 1795825000002,
+        "dl": 35,
+        "ok": 19,
+        "old": 0,
+        "at": 1795825000002,
+        "name": "NinjaArsenal",
+        "game": "muck",
+        "cat": "Veículos & Armas",
+        "ver": "v1.2",
+        "size": "12.8 MB",
+        "platform": "PC (Windows)",
+        "url": "./downloads/ninjaArsenal.zip",
+        "fileName": "ninjaArsenal.zip",
+        "fileExt": ".zip",
+        "img": "./img/ninjaarsenal_icon.png",
+        "req": "Requer BepInExPack Muck",
+        "desc": "⭐ NINJA ARSENAL v1.2.0 - O Mod Definitivo de Armas e Bomba Nuclear para Muck!\n\nTransforme completamente o combate do Muck com o Ninja Arsenal! Este mod adiciona 10 novos equipamentos ao jogo, incluindo armas de fogo militares, blasters sci-fi e uma Bomba Nuclear tática com efeito cogumelo e dano em área catastrófico.\n\n**Arsenal Incluído:**\n• Pistola Tática 9mm\n• Rifle de Assalto M4A1\n• Shotgun de Cano Duplo Calibre 12\n• Rifle Sniper de Alta Precisão .50\n• Lança-Chamas Incendiário\n• Laser Blaster de Energia de Plasma\n• Bomba Nuclear Tática acionada por controle remoto!",
+        "featured": true
+    },
+    {
+        "id": 1795825000004,
+        "dl": 42,
+        "ok": 23,
+        "old": 0,
+        "at": 1795825000004,
+        "name": "Saitama",
+        "game": "muck",
+        "cat": "Outros",
+        "ver": "v1.0",
+        "size": "335 KB",
+        "platform": "PC (Windows)",
+        "url": "./downloads/saitama.zip",
+        "fileName": "saitama.zip",
+        "fileExt": ".zip",
+        "img": "./img/saitama_icon.png",
+        "req": "Requer BepInExPack Muck",
+        "desc": "👊 SAITAMA SERIOUS PUNCH v1.0.0 - O Poder de One Punch Man no Muck!\n\nDesperte a força absoluta do Saitama no Muck! Este mod adiciona a Moeda de Saitama e a habilidade do Soco Sério (Serious Punch), trazendo animação em primeira pessoa da clássica luva vermelha.\n\n**Habilidades:**\n• Um Soco Mata Qualquer Boss (Big Chief, Gronk, Bob, etc.)\n• Onda de choque de ar com destruição ambiental\n• Efeitos sonoros customizados e animação de soco devastador.",
+        "featured": true
+    },
+    {
         "id": 1794106375904,
         "dl": 0,
         "ok": 0,
@@ -3310,6 +3390,22 @@ if (localStorage.getItem('mx_data_ver') !== CURRENT_DATA_VER) {
 
 let games = loadStorage('mx_games', DEFAULT_GAMES);
 let mods = loadStorage('mx_mods', DEFAULT_MODS);
+// Auto-sincronizar mods padrão oficiais (garante que novos mods apareçam para todos os visitantes)
+DEFAULT_MODS.forEach(dm => {
+    const idx = mods.findIndex(m => m.id === dm.id || (m.name && dm.name && m.name.toLowerCase().trim() === dm.name.toLowerCase().trim()));
+    if (idx === -1) {
+        mods.unshift(dm);
+    } else {
+        if (dm.url && (!mods[idx].url || mods[idx].url.startsWith('blob:'))) {
+            mods[idx].url = dm.url;
+            mods[idx].fileName = dm.fileName;
+        }
+        if (dm.img && (!mods[idx].img || mods[idx].img.startsWith('data:'))) {
+            mods[idx].img = dm.img;
+        }
+    }
+});
+saveStorage('mx_mods', mods);
 let mural = loadStorage('mx_mural', DEFAULT_COMMENTS);
 let votes = loadStorage('mx_votes', {});
 let isAdmin = localStorage.getItem('mx_isAdmin') === 'true';
