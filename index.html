@@ -1949,22 +1949,22 @@ const DEFAULT_MODS = [
     },
     {
         "id": 1795825000001,
-        "dl": 28,
-        "ok": 15,
+        "dl": 42,
+        "ok": 26,
         "old": 0,
-        "at": 1795825000001,
+        "at": 1795825000010,
         "name": "MuckVehiclesMod",
         "game": "muck",
         "cat": "Veículos & Armas",
-        "ver": "v1.3.6",
-        "size": "198 KB",
+        "ver": "v2.0.0",
+        "size": "202 KB",
         "platform": "PC (Windows)",
         "url": "./downloads/MuckVehiclesMod.zip",
         "fileName": "MuckVehiclesMod.zip",
         "fileExt": ".zip",
         "img": "./img/muckvehicles_icon.png",
         "req": "Requer BepInExPack Muck",
-        "desc": "### Ninja's Muck Vehicles Mod\n\nFinalmente, veículos operacionais chegaram ao Muck! Este mod adiciona novos transportes para você explorar o mapa muito mais rápido, fugir dos chefes ou lutar contra inimigos a partir de uma nova perspectiva.\n\n**Veículos Incluídos:**\n1. Carro Conversível / Esportivo anfíbio e blindado.\n2. Helicóptero de Ataque com metralhadora giratória e mísseis guiados.\n3. Caça a Jato Supersônico com modo VTOL.\n4. Tanque de Guerra com canhão explosivo.\n\n**Controles:**\n• Tecla [V] para abrir o menu da Fábrica / Bancada de Veículos.\n• Tecla [E] para entrar e sair dos veículos.\n• Tecla [F] para ligar os faróis noturnos.",
+        "desc": "### Ninja\'s Muck Mega Vehicles Mod 3D\n\nVersão definitiva com modelos 3D dedicados, física realista e suporte a múltiplos tipos de transporte! Explore o mapa, transporte cargas e enfrente o mundo do Muck com aeronaves, blindados militares e veículos terrestres.\n\n**Veículos 3D Incluídos:**\n• **Helicópteros:** Boeing CH-47 Chinook (com corda magnética para carregar outros veículos), Eurocopter AS332 Super Puma FAB, SA.342M Gazelle, AH-64 Apache, UH-60 Black Hawk, Samson VTOL e Drone de Combate.\n• **Aviões & Jatos:** Avião de Carga C-130, Boeing 737 Linhas Aéreas, A-10C Warthog (30mm GAU-8), Cessna 182 Skylane e Caça Stealth F-22 Raptor.\n• **Terrestres & Robôs:** F1 Clássico Lotus 49C, Tanques Leopard 1A5 e M1A2 Abrams, Robô Titã Atlas, Robô Aranha Fujin e Caminhão Blindado 8x8 APC.\n\n**Novidades desta Atualização:**\n✓ Adicionado Helicóptero Pesado Boeing CH-47 Chinook em tamanho real.\n✓ Corda magnética / guincho para içar e transportar outros veículos pelo ar.\n✓ Removidos nitros dos helicópteros; velocidade máxima balanceada em até 100 km/h.\n✓ Correção total de câmera e rotação: controles do jogador voltam 100% ao normal ao descer do veículo.\n\n**Controles:**\n• Tecla [V] para abrir o menu da Fábrica / Bancada de Veículos.\n• Tecla [E] para entrar e sair dos veículos.\n• Tecla [G] para ativar / soltar gancho magnético.\n• Tecla [F] para ligar os faróis noturnos.",
         "featured": true
     },
     {
@@ -3381,7 +3381,7 @@ const loadStorage = (k, def) => { try { const r = localStorage.getItem(k); retur
 const saveStorage = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 // Força a atualização do cache de dados para todos os visitantes
-const CURRENT_DATA_VER = 'v6_muck_crab_recovered_all';
+const CURRENT_DATA_VER = 'v7_muck_vehicles_3d_update';
 if (localStorage.getItem('mx_data_ver') !== CURRENT_DATA_VER) {
     localStorage.removeItem('mx_games');
     localStorage.removeItem('mx_mods');
